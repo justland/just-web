@@ -13,6 +13,7 @@
     ["@just-web/commands", "@just-web/keyboard"],
     ["@just-web/browser-keyboard", "@just-web/browser-preferences", "@just-web/browser"]
   ],
+  "format": false,
   "ignore": ["examples-*"],
   "linked": [],
   "title": "chore: version packages",
