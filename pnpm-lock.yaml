@@ -319,8 +319,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.1
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/repo-scripts':
         specifier: workspace:^
@@ -408,8 +408,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.7(oxc-resolver@11.24.2)(typescript@5.9.3)
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -469,8 +469,8 @@ importers:
         specifier: ^4.0.8
         version: 4.0.9
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -521,8 +521,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.1
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -637,8 +637,8 @@ importers:
         specifier: ~1.6.5
         version: 1.6.5
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -713,8 +713,8 @@ importers:
         specifier: ^3.9.3
         version: 3.9.6
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -777,8 +777,8 @@ importers:
         specifier: ^4.0.8
         version: 4.0.9
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -960,8 +960,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.7(oxc-resolver@11.24.2)(typescript@5.9.3)
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1008,8 +1008,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.7(oxc-resolver@11.24.2)(typescript@5.9.3)
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1062,8 +1062,8 @@ importers:
   plugins/keyboard:
     dependencies:
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -1117,8 +1117,8 @@ importers:
         specifier: ~1.3.6
         version: 1.3.6
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -1212,8 +1212,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.7(oxc-resolver@11.24.2)(typescript@5.9.3)
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1221,8 +1221,8 @@ importers:
   plugins/routes:
     dependencies:
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@just-web/app':
         specifier: workspace:^
@@ -1328,8 +1328,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.7(oxc-resolver@11.24.2)(typescript@5.9.3)
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -4389,6 +4389,15 @@ packages:
       typescript:
         optional: true
 
+  type-plus@8.0.2:
+    resolution: {integrity: sha512-Y0Eys26vKdGKpBeq9oltixF+PSd1S4JQn55CrbM/Emp1TV4uOid/KuGGf/sB66N61JU1nTJgJMGwOGDBX1mIgg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      typescript: '>= 5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   typed-array-buffer@1.0.3:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
     engines: {node: '>= 0.4'}
@@ -5750,7 +5759,7 @@ snapshots:
       path-equal: 1.2.8
       satisfier: 5.4.6
       tersify: 4.0.9
-      type-plus: 8.0.1(typescript@5.9.3)
+      type-plus: 8.0.2(typescript@5.9.3)
     transitivePeerDependencies:
       - typescript
 
@@ -7486,6 +7495,12 @@ snapshots:
       unpartial: 1.0.8
 
   type-plus@8.0.1(typescript@5.9.3):
+    dependencies:
+      unpartial: 1.0.8
+    optionalDependencies:
+      typescript: 5.9.3
+
+  type-plus@8.0.2(typescript@5.9.3):
     dependencies:
       unpartial: 1.0.8
     optionalDependencies:
