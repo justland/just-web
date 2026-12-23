@@ -347,8 +347,8 @@ importers:
         specifier: ^9.0.3
         version: 9.0.4
       ramda:
-        specifier: ^0.32.0
-        version: 0.32.0
+        specifier: ^0.33.0
+        version: 0.33.0
       repobuddy:
         specifier: ^6.0.0
         version: 6.2.0
@@ -393,8 +393,8 @@ importers:
         specifier: ^9.0.3
         version: 9.0.4
       ramda:
-        specifier: ^0.32.0
-        version: 0.32.0
+        specifier: ^0.33.0
+        version: 0.33.0
       repobuddy:
         specifier: ^6.0.0
         version: 6.2.0
@@ -3924,8 +3924,8 @@ packages:
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
 
-  ramda@0.32.0:
-    resolution: {integrity: sha512-GQWAHhxhxWBWA8oIBr1XahFVjQ9Fic6MK9ikijfd4TZHfE2+urfk+irVlR5VOn48uwMgM+loRRBJd6Yjsbc0zQ==}
+  ramda@0.33.0:
+    resolution: {integrity: sha512-WultcBY4h+p2kYkFL7Ls6aWvJQHbS7jgU7bAqoVZcw0wkt3UaYsnBTJGu4HCAi38h0Qn9g3zP3kor3YnqazanA==}
 
   random-int@3.1.0:
     resolution: {integrity: sha512-h8CRz8cpvzj0hC/iH/1Gapgcl2TQ6xtnCpyOI5WvWfXf/yrDx2DOU+tD9rX23j36IF11xg1KqB9W11Z18JPMdw==}
@@ -7009,7 +7009,7 @@ snapshots:
 
   quansync@1.0.0: {}
 
-  ramda@0.32.0: {}
+  ramda@0.33.0: {}
 
   random-int@3.1.0: {}
 
