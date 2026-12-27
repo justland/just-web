@@ -1,0 +1,63 @@
+---
+title: just-web
+description: A plugin-based application framework for TypeScript.
+template: splash
+hero:
+  tagline: Build an application from small, typed pieces called gizmos, and choose your own UI library.
+  actions:
+    - text: A first app
+      link: start/
+      icon: right-arrow
+    - text: All packages
+      link: packages/
+      icon: list-format
+      variant: minimal
+---
+
+## What it is
+
+just-web is a set of `@just-web/*` packages for putting an application together.
+You start with an app that has a name, an id and a logger, then add features to it one by one.
+Each feature is a gizmo: an object with an async `create()` function that returns what the feature adds to the app.
+
+```ts
+import { define, justApp } from '@just-web/app'
+
+const greeting = define({
+	async create() {
+		return { greeting: { hello: (who: string) => `hello ${who}` } }
+	}
+})
+
+const app = await justApp({ name: 'demo' }).with(greeting).create()
+
+console.log(app.greeting.hello('Ann')) // => 'hello Ann'
+console.log(app.name) // => 'demo'
+```
+
+The packages in this repository add state, user preferences, commands, key bindings, events,
+browser access and internationalization. None of them renders UI.
+
+## Should you use it?
+
+It fits when:
+
+- You want to split an application into features that declare what they need from each other, checked by TypeScript.
+- Some of that setup is asynchronous and has to finish before the application starts.
+- You want the application logic to stay apart from the UI library.
+
+Think twice when:
+
+- **You want the official React bindings.** `@just-web/react` 10.0.1 and `@just-web/react-commands` 10.0.1
+  require `@just-web/app` `^7.0.0 || ^8.0.0`, and the current `@just-web/app` is 9.0.1.
+  `npm install` refuses to install either one together with it (`ERESOLVE`).
+- **You need production routing.** [`@just-web/routes` says it is not ready for production use](browser/navigation/).
+- **You need CommonJS builds.** These packages ship ES modules only, and declare Node.js `^20.19.0 || >=22.12.0`.
+
+## Install
+
+```sh
+npm install @just-web/app
+```
+
+Then build [a first app](start/).
