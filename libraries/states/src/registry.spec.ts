@@ -16,6 +16,15 @@ describe('createRegistry()', () => {
 		testType.equal<typeof a, Registry<string, number>>(true)
 	})
 
+	test('set() with an async updater that modifies the draft after an await', async () => {
+		const registry = createRegistry<string, number>({ a: 1 })
+		await registry.set(async r => {
+			await 0
+			r['b'] = r['a']! + 1
+		})
+		expect(registry.get()).toEqual({ a: 1, b: 2 })
+	})
+
 	test('key of the init record can be symbol', () => {
 		const s = Symbol()
 		const a = createRegistry({ [s]: 's', b: 'b' })

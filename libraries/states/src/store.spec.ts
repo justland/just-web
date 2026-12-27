@@ -18,6 +18,16 @@ describe('createStore()', () => {
 		expect(a).toStrictEqual(value)
 	})
 
+	test('set() with an async updater that modifies the draft after an await', async () => {
+		const store = createStore({ x: 0 })
+		const result = await store.set(async d => {
+			await 0
+			d.x = 1
+		})
+		expect(result).toEqual({ x: 1 })
+		expect(store.get()).toEqual({ x: 1 })
+	})
+
 	test('set() triggers onChange()', () => {
 		const store = createStore({ a: 1 })
 
