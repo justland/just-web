@@ -1,7 +1,0 @@
-<svg height="64" viewBox="0 0 64 64" width="64" xmlns="http://www.w3.org/2000/svg" >
-  <title>just-web</title>
-  <rect fill="#5e6ad2" height="24" rx="6" width="24" x="6" y="6" />
-  <rect fill="#5e6ad2" height="24" opacity="0.55" rx="6" width="24" x="34" y="6" />
-  <rect fill="#5e6ad2" height="24" opacity="0.55" rx="6" width="24" x="6" y="34" />
-  <circle cx="46" cy="46" fill="#5e6ad2" r="12" />
-</svg>
