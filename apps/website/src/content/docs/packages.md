@@ -24,7 +24,7 @@ are ES modules and declare Node.js `^20.19.0 || >=22.12.0`.
 | `@just-web/browser` | 11.0.1 | [browser](../browser/browser/) | browser only |
 | `@just-web/fetch` | 3.0.1 | [fetch](../browser/fetch/) | |
 | `@just-web/history` | 3.0.1 | [navigation](../browser/navigation/) | |
-| `@just-web/routes` | 9.0.1 | [navigation](../browser/navigation/#just-webroutes) | **not ready for production use**, per its README |
+| `@just-web/routes` | 9.0.1 | [navigation](../browser/navigation/#just-webroutes) | this package's README calls it **not ready for production use** |
 | `@just-web/presets-browser` | 10.0.1 | [preset](../browser/preset/) | browser only |
 | `@just-web/i18n` | 3.0.1 | [i18n](../i18n/) | |
 | `@just-web/browser-i18n` | 5.0.1 | [i18n](../i18n/#just-webbrowser-i18n) | browser only |
@@ -33,9 +33,8 @@ are ES modules and declare Node.js `^20.19.0 || >=22.12.0`.
 
 ## React
 
-The React bindings live in [just-web-react](https://github.com/justland/just-web-react).
-`@just-web/react` 10.0.1 and `@just-web/react-commands` 10.0.1 require `@just-web/app` `^7.0.0 || ^8.0.0`.
-The current `@just-web/app` is 9.0.1, so `npm install` refuses to install either one together with it (`ERESOLVE`).
+To use just-web with React, use the bindings from [just-web-react](https://github.com/justland/just-web-react).
+`@just-web/react` and `@just-web/react-commands` 10.0.2 or later work with `@just-web/app` 9.
 
 ## Old package names
 

@@ -38,6 +38,10 @@ console.log(app.name) // => 'demo'
 The packages in this repository add state, user preferences, commands, key bindings, events,
 browser access and internationalization. None of them renders UI.
 
+For React, use [`@just-web/react`](https://github.com/justland/just-web-react) 10.0.2 or later, which works with `@just-web/app` 9.
+
+just-web runs in a production application, built on `@just-web/app` version 7.
+
 ## Should you use it?
 
 It fits when:
@@ -48,10 +52,7 @@ It fits when:
 
 Think twice when:
 
-- **You want the official React bindings.** `@just-web/react` 10.0.1 and `@just-web/react-commands` 10.0.1
-  require `@just-web/app` `^7.0.0 || ^8.0.0`, and the current `@just-web/app` is 9.0.1.
-  `npm install` refuses to install either one together with it (`ERESOLVE`).
-- **You need production routing.** [`@just-web/routes` says it is not ready for production use](browser/navigation/).
+- **You need routing from `@just-web/routes`.** That package alone [calls itself not ready for production use](browser/navigation/#just-webroutes).
 - **You need CommonJS builds.** These packages ship ES modules only, and declare Node.js `^20.19.0 || >=22.12.0`.
 
 ## Install
