@@ -24,7 +24,8 @@ const config: KnipConfig = {
 	vitest: {
 		entry: ['**/*.{spec,test,unit,accept,integrate,system,perf,stress}.*']
 	},
-	ignore: ['**/tslib/*', '**/testing/*'],
+	// apps/website is a standalone pnpm project, outside this workspace.
+	ignore: ['**/tslib/*', '**/testing/*', 'apps/website/**'],
 	ignoreDependencies: [
 		// Need patching
 		'@changesets/assemble-release-plan',
