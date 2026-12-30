@@ -47,6 +47,9 @@
 		"types": "pnpm --filter=@just-web/types",
 		"verify": "run-p check knip verify:pkg",
 		"verify:pkg": "turbo run build coverage size",
+		"verify:browser": "turbo run build coverage",
+		"verify:node": "run-p check knip verify:pkg:node",
+		"verify:pkg:node": "turbo run build size && vitest run --project \"!*(chromium)\"",
 		"version": "changeset version && pnpm install",
 		"watch": "vitest"
 	},
