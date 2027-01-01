@@ -61,6 +61,9 @@
 		"tersify": "^4.0.8",
 		"type-plus": "8.0.3"
 	},
+	"peerDependencies": {
+		"@just-web/app": "workspace:^"
+	},
 	"devDependencies": {
 		"@just-web/app": "workspace:^",
 		"@just-web/repo-scripts": "workspace:^",
