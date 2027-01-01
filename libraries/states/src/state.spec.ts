@@ -1,7 +1,7 @@
 import { logLevels } from '@just-web/app'
 import { justTestApp } from '@just-web/app/testing'
 import { a, has, some } from 'assertron'
-import { nothing } from 'immer'
+import { nothing, produce } from 'immer'
 import { testType } from 'type-plus/testing'
 import { describe, expect, it } from 'vitest'
 import { createState, type OnStateChange } from './state.js'
@@ -113,6 +113,195 @@ describe('set()', () => {
 		const actual = await r
 		expect(actual).toEqual(undefined)
 		expect(t.get()).toEqual(undefined)
+	})
+
+	describe('async updater', () => {
+		const tick = () => new Promise<void>(r => setTimeout(r, 0))
+
+		it('can modify the draft in-place after an await', async () => {
+			const [, set, on] = createState({ a: 1, b: { c: [1] } })
+			const t = trap(on)
+			const actual = await set(async v => {
+				await tick()
+				v.a = 2
+				await tick()
+				v.b.c.push(v.a)
+			})
+			expect(actual).toEqual({ a: 2, b: { c: [1, 2] } })
+			expect(t.get()).toBe(actual)
+			expect(Object.isFrozen(actual.b.c)).toBe(true)
+		})
+
+		it('can modify the draft both before and after an await', async () => {
+			const [, set] = createState({ a: 1, b: 1 })
+			const actual = await set(async v => {
+				v.a = 2
+				await tick()
+				v.b = v.a + 1
+			})
+			expect(actual).toEqual({ a: 2, b: 3 })
+		})
+
+		it('can read the draft after an await and return a new value', async () => {
+			const [, set] = createState({ a: 1, items: [{ id: 1 }, { id: 2 }] })
+			const actual = await set(async v => {
+				await tick()
+				return { a: v.a + 1, items: v.items.filter(i => i.id === 2) }
+			})
+			expect(actual).toEqual({ a: 2, items: [{ id: 2 }] })
+		})
+
+		it('can return the modified draft', async () => {
+			const [, set] = createState({ a: 1 })
+			const actual = await set(async v => {
+				await tick()
+				v.a = 2
+				return v
+			})
+			expect(actual).toEqual({ a: 2 })
+		})
+
+		it('can resolve to null', async () => {
+			const [, set, on] = createState<{ a: number } | null>({ a: 1 })
+			const t = trap(on)
+			expect(await set(async () => null)).toBe(null)
+			expect(t.get()).toBe(null)
+		})
+
+		it('clears the current value when resolved to nothing', async () => {
+			const init: { a: number } | undefined = { a: 1 }
+			const [, set, on] = createState<{ a: number } | undefined>(init)
+			const t = trap(on)
+			await set(async () => nothing)
+			set(init)
+			expect(t.get()).toBe(init)
+		})
+
+		it('rejects, keeps the value, and revokes the draft when the updater rejects', async () => {
+			const init = { a: 1, b: {} as object }
+			const [, set, on] = createState(init)
+			let count = 0
+			on(() => count++)
+			let leaked: { a: number } | undefined
+			const attached = { x: 1 }
+			const r = set(async v => {
+				leaked = v
+				await tick()
+				v.a = 2
+				v.b = attached
+				throw new Error('failed')
+			})
+			await expect(r).rejects.toThrow('failed')
+			expect(count).toBe(0)
+			expect(init.a).toBe(1)
+			expect(Object.isFrozen(attached)).toBe(false)
+			expect(() => (leaked!.a = 3)).toThrow('revoked')
+			expect(
+				set(v => {
+					v.a++
+				})
+			).toEqual({ a: 2, b: {} })
+		})
+
+		it('revokes the draft after the updater resolves', async () => {
+			const [, set] = createState({ a: 1 })
+			let leaked: { a: number } | undefined
+			await set(async v => {
+				leaked = v
+				await tick()
+				v.a = 2
+			})
+			expect(() => (leaked!.a = 3)).toThrow('revoked')
+		})
+
+		it('rejects when the updater modifies the draft and returns a new value', async () => {
+			const [, set, on] = createState({ a: 1 })
+			const t = trap(on)
+			const r = set(async v => {
+				await tick()
+				v.a = 2
+				return { a: 3 }
+			})
+			await expect(r).rejects.toThrow('[Immer]')
+			expect(t.get()).toBe(undefined)
+		})
+
+		it('works from the value at the time of the call, so the last one to resolve wins', async () => {
+			const [, set, on] = createState({ a: 0, b: 0, c: 0 })
+			const calls: unknown[] = []
+			on((v, prev) => calls.push([v, prev]))
+			const slow = set(async v => {
+				await tick()
+				await tick()
+				v.a = 1
+			})
+			const fast = set(async v => {
+				await Promise.resolve()
+				v.b = 1
+			})
+			set(v => {
+				v.c = 1
+			})
+			await Promise.all([slow, fast])
+			const init = { a: 0, b: 0, c: 0 }
+			expect(calls).toEqual([
+				[{ a: 0, b: 0, c: 1 }, init],
+				[{ a: 0, b: 1, c: 0 }, init],
+				[{ a: 1, b: 0, c: 0 }, init]
+			])
+		})
+	})
+
+	describe('sync updater', () => {
+		it('can return a new value containing parts of the draft', () => {
+			const init = { a: { x: 1 }, items: [{ id: 1 }, { id: 2 }] }
+			const [, set] = createState(init)
+			const actual = set(v => ({ a: v.a, items: v.items.filter(i => i.id === 2) }))
+			expect(actual).toEqual({ a: { x: 1 }, items: [{ id: 2 }] })
+			expect(actual.a).toBe(init.a)
+			expect(Object.isFrozen(actual.items)).toBe(true)
+		})
+
+		it('returns the same value when the draft is not modified', () => {
+			const init = { a: 1 }
+			const [, set] = createState(init)
+			expect(set(() => {})).toBe(init)
+		})
+
+		it('throws when the updater modifies the draft and returns a new value', () => {
+			const [, set] = createState({ a: 1 })
+			expect(() =>
+				set(v => {
+					v.a = 2
+					return { a: 3 }
+				})
+			).toThrow('An immer producer returned a new value *and* modified its draft')
+		})
+
+		it('rethrows, keeps the value, and revokes the draft when the updater throws', () => {
+			const [, set] = createState({ a: 1 })
+			let leaked: { a: number } | undefined
+			expect(() =>
+				set(v => {
+					leaked = v
+					v.a = 2
+					throw new Error('failed')
+				})
+			).toThrow('failed')
+			expect(() => leaked!.a).toThrow('revoked')
+			expect(set(() => {})).toEqual({ a: 1 })
+		})
+
+		it('does not freeze the result of a nested produce until the updater completes', () => {
+			const [, set] = createState({ list: [] as number[] })
+			const actual = set(v => {
+				v.list = produce([] as number[], l => {
+					l.push(1)
+				})
+				v.list.push(2)
+			})
+			expect(actual).toEqual({ list: [1, 2] })
+		})
 	})
 
 	it('triggers onChange with new and prev value', () => {

@@ -1,8 +1,9 @@
 import { type Logger, logLevels } from '@just-web/app'
-import { nothing, produce } from 'immer'
+import type { nothing } from 'immer'
 import { tersify } from 'tersify'
 import { type AnyFunction, isPromise } from 'type-plus'
 import { getDefaultLogger } from './log.js'
+import { runUpdater } from './run_updater.js'
 import type { Updater } from './types.js'
 
 export type SetStateValue<T> = T | Updater<T>
@@ -64,18 +65,10 @@ export function createState<T>(
 		if (typeof init === 'function' || typeof newValue !== 'function') {
 			value = Object.freeze(newValue as T)
 		} else {
-			let p: Promise<T | void> | undefined
-			const r = produce(old, draft => {
-				const x = (newValue as any)(draft)
-				if (isPromise(x)) p = x
-				else return x
-			})
-			if (p) {
-				return p.then(v => {
-					if (v === nothing) {
-						return notifyAfterSet(old, undefined as any)
-					}
-					value = Object.freeze(v ?? r)
+			const r = runUpdater(old, newValue as any)
+			if (isPromise<T>(r)) {
+				return r.then(v => {
+					value = Object.freeze(v)
 					return notifyAfterSet(old, value)
 				})
 			}
